@@ -112,39 +112,83 @@ Drag and Drop API를 사용해 요소를 드래그할 수 있는지 나타내는
 
 <p id="idTest">css에서 #idTest { color : red } 로 입력하면 현재 글자색이 red 변함</p>
 
-inputmode
+11. inputmode
 사용자가 요소나 요소의 콘텐츠를 편집할 때, 브라우저가 제공해야 하는 가상 키보드 설정을 알려줍니다. 주로 <input> 요소에 사용하지만, contenteditable 특성을 가진 요소라면 종류 불문하고 사용할 수 있습니다.
+    <input type="text" inputmode='numeric'/> 숫자를 입력할 수 있는 키보드 나타남
+none
+가상 키보드를 사용하지 않습니다. 페이지가 자체 키보드나 입력 컨트롤을 구현할 때 사용합니다.
+text (기본값)
+사용자의 현재 로케일에 맞는 표준 키보드를 제공합니다.
+decimal
+사용자의 로케일에 맞는 소숫점(보통 , 또는 .)을 제공하는 숫자형 키보드를 제공합니다. 장치에 따라 음의 부호(-)는 제공할 수도, 제공하지 않을 수도 있습니다.
+numeric
+숫자형 키보드를 제공합니다. 소숫점은 없으며, 음의 부호는 제공할 수도, 제공하지 않을 수도 있습니다.
+tel
+전화번호 키보드를 제공합니다. 숫자 0~9, 별표(*), 해시(샵, #) 키를 포함합니다. 일반적인 경우, 반드시 전화번호를 필요로 하는 입력 칸에는 <input type="tel"> (en-US)을 사용해야 합니다.
+search
+검색 입력 칸에 최적화한 가상 키보드를 제공합니다. 예를 들면, 엔터/제출 키가 "검색" 아이콘이나 레이블을 가질 수 있습니다. 일반적인 경우, 반드시 검색 질의를 필요로 하는 입력 칸에는 <input type="search"> (en-US)를 사용해야 합니다.
+email
+이메일 입력에 최적화한 가상 키보드를 제공합니다. 보통 @ 키 등을 제공합니다. 일반적인 경우, 반드시 이메일을 필요로 하는 입력 칸에는 <input type="email"> (en-US)을 사용해야 합니다.
+url
+URL 입력에 최적화한 가상 키보드를 제공합니다. 보통 / 키를 누르기 편한 곳에 배치하며, 세션 히스토리 접근 기능 등을 추가하기도 합니다. 일반적인 경우, 반드시 URL을 필요로 하는 입력 칸에는 inputmode 대신 <input type="url"> (en-US)을 사용해야 합니다.
 
-is
+12. is
 표준 HTML 요소가 사용자 정의 기본 요소처럼 동작하도록 지정합니다. (자세한 내용은 사용자 정의 요소 사용하기를 참고하세요)
 참고: item* 특성은 WHATWG HTML Microdata feature의 일부입니다.
 
-itemid
+13. itemid
 아이템의 고유하고 전역적인 식별자입니다.
-itemprop
+
+14. itemprop
 아이템에 특성(properties)을 추가할 때 사용합니다. 모든 HTML 요소에는 이름과 값의 쌍으로 구성된 itemprop 특성을 명시할 수 있습니다.
-itemref
+
+15. itemref
 itemscope 특성을 가진 요소에 속하지 않는 특성들(properties)은 itemref를 사용하여 item에 연결할 수 있습니다. 여기에는 문서 내의 다른 위치에 있는 추가적인 특성을 갖는 요소 id(itemids 가 아닌)목록이 제공됩니다.
-itemscope
+
+16. itemscope
 itemscope은 (일반적으로) itemtype과 같이 사용하여 블록에 포함된 HTML이 특정 item에 대한 것임을 나타냅니다. itemscope은 item을 생성하고 그 item에 연결된 itemtype의 범위를 정의합니다. itemtype은 item과 특성 컨텍스트를 설명하는 (schema.org와 같은) 어휘(vocabulary)에 대한 유효한 URL입니다.
-itemtype (en-US)
+
+17. itemtype (en-US)
 데이터 구조에서 itemprops (item properties)을 정의하는 데 사용할 단어의 URL을 지정합니다. itemscope은 데이터 구조 내에서 itemtype에 의해 설정된 어휘가 활성화되는 범위를 설정하는 데 사용됩니다.
-lang
+
+18. lang
 요소의 언어를 정의하는데 도움을 줍니다: 편집할 수 없는 요소가 있는 언어 또는 사용자가 요소를 편집할 수 있는 언어를 정의하는 데 도움이 됩니다(the language that non-editable elements are in, or the language that editable elements should be written in by the user). 이 특성은 언어 식별 태그(Tags for Identifying Languages (BCP47))에 정의된 형식의 하나의 "언어 태그"(하이픈으로 구분된 "언어 하위 태그(language subtags)"로 구성된)를 포함합니다. xml:lang은 이보다 우선합니다.
-part
+
+<html lang="en"> HTML 문서 언어 설정
+
+19. part
 A space-separated list of the part names of the element. Part names allows CSS to select and style specific elements in a shadow tree via the ::part (en-US) pseudo-element.
-slot
+
+20. slot
 요소에 shadow DOM의 shadow tree에 있는 슬롯을 할당합니다: slot 특성을 가진 요소는 name 특성의 값이 해당 slot 특성의 값과 일치하는 {HTMLElement("slot")}} 요소가 생성한 슬롯에 할당됩니다.
-spellcheck
+
+21. spellcheck
 요소의 맞춤법 검사 여부를 지정합니다.
-style
+영문자만 지원함 i can do 이후의 글자는 빨간 밑줄이 붙음
+
+<textarea spellcheck="true">i can do dksjdkj sjsjj</textarea>
+
+22. style
 요소에 적용할 CSS 스타일 선언을 담습니다. 단, 스타일은 별도 파일에 정의하는 것이 추천하는 방식임을 유의하세요. 이 특성과 <style> 요소는 테스트 등을 위한 빠른 스타일링이 주 용도입니다.
-tabindex
-An integer attribute indicating if the element can take input focus (is focusable), if it should participate to sequential keyboard navigation, and if so, at what position. It can takes several values:
-a negative value means that the element should be focusable, but should not be reachable via sequential keyboard navigation;
-0 means that the element should be focusable and reachable via sequential keyboard navigation, but its relative order is defined by the platform convention;
-a positive value means that the element should be focusable and reachable via sequential keyboard navigation; the order in which the elements are focused is the increasing value of the tabindex. If several elements share the same tabindex, their relative order follows their relative positions in the document.
-title
+
+<style>.test { color:blue; }</style>
+<div class="test">색깔은 블루</div>
+
+23. tabindex
+Element의 탭 순서를 지정한다.
+
+<input type="text" tabindex="1" /> 탭키를 누르면 1부터
+<input type="text" tabindex="4" /> 4번째 탭 포커싱
+<input type="text" tabindex="3" /> 3번째 탭 포커싱
+<input type="text" tabindex="2" /> 2번째 탭 포커싱
+
+24. title
 요소에 대한 추가 정보를 제공하는 텍스트입니다. 사용자에게는 보통 툴팁으로서 보여집니다.
-translate 
+
+<a href="#" title="마우스를 가져다 대면 툴팁으로 보여짐">가잣</a>
+
+25. translate 
 페이지를 지역화할 때 요소의 Text 노드 자식 및 번역 가능한 특성의 값을 번역해야 되는지, 아니면 그대로 유지해야 하는지 나타냅니다.
+아직 지원하는 브러우저가 없다.
+
+<p translate="yes">지원 브라우저 없어서 번역이 안됨</p>
